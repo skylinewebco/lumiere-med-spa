@@ -1,0 +1,32 @@
+# Netlify configuration for the Lumière Med Spa site (Next.js 14, App Router).
+#
+# Netlify's official Next.js runtime (@netlify/plugin-nextjs) is installed
+# automatically when it detects Next.js. It builds the App Router output and
+# serves it with full next/image optimization (sharp), redirects, and headers —
+# so no static-export tweaks are needed and all pages keep working.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Match a Node version Next 14 supports; avoids Netlify's older defaults.
+  NODE_VERSION = "20"
+  # Skip the interactive/telemetry prompt during CI builds.
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Cache the self-hosted media for fast repeat visits. Not marked "immutable"
+# because the filenames aren't content-hashed — a redeploy that swaps a file
+# with the same name will still be picked up after the max-age window.
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

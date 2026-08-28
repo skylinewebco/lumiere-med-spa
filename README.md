@@ -45,6 +45,30 @@ npm run build
 npm run start
 ```
 
+## 🌐 Deploy to Netlify
+
+This repo is Netlify-ready via [`netlify.toml`](netlify.toml). Netlify's official
+Next.js runtime (`@netlify/plugin-nextjs`) is installed automatically, so App
+Router pages, `next/image` optimization, and redirects all work with no extra setup.
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/skylinewebco/lumiere-med-spa)
+
+**Option A — Git (recommended):**
+1. Push this repo to GitHub (already done).
+2. In Netlify: **Add new site → Import an existing project → GitHub → `lumiere-med-spa`**.
+3. Leave the defaults — `netlify.toml` sets build command `npm run build`, publish `.next`, and Node 20. Click **Deploy**.
+4. Every push to `main` redeploys automatically.
+
+**Option B — Netlify CLI:**
+
+```bash
+npm i -g netlify-cli
+netlify init      # link this folder to a new/existing site
+netlify deploy --build --prod
+```
+
+No environment variables are required — the site is front-end only.
+
 ## 📁 Project Structure
 
 ```
